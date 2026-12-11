@@ -1,5 +1,7 @@
+# vuln-auto-merge: run-after-merge (the dependency auto-merge workflow starts this after merging a PR)
 name: Playwright Tests
 on:
+  workflow_dispatch:
   push:
     branches: [main, master]
   pull_request:
