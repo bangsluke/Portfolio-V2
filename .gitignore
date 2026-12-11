@@ -38,3 +38,6 @@ pnpm-debug.log*
 
 # Cursor Logs
 .cursor/*.log
+
+# Netlify installs build plugins itself on each build; don't commit its local copy
+.netlify/plugins/
