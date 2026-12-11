@@ -10,6 +10,10 @@ on:
   schedule:
     - cron: '0 2 * * *'
 
+
+permissions:
+  contents: read
+
 jobs:
   test:
     timeout-minutes: 60

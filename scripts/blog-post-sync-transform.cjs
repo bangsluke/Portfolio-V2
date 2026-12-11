@@ -139,7 +139,7 @@ function stripObsidianDoubleBrackets(value) {
 }
 
 function escapeYamlDoubleQuotes(value) {
-	return String(value ?? '').replace(/"/g, '\\"');
+	return String(value ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
 }
 
 function findFirstH1(body) {
