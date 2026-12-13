@@ -4,6 +4,13 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import ScrollToTop from '../components/ui/ScrollToTop.astro';
 import SkillTooltipScript from '../components/ui/SkillTooltipScript.astro';
+import {
+	CLOUDFLARE_BEACON_SRC,
+	cloudflareBeaconConfig,
+	parseAnalyticsProvider,
+	providerIncludesCloudflare,
+	providerIncludesUmami,
+} from '../utils/analytics-provider';
 const {
 	pageTitle = 'bangsluke Portfolio',
 	description = 'Welcome to my portfolio site',
@@ -16,6 +23,11 @@ const {
 const siteUrl = new URL(Astro.url).origin;
 const isProd = import.meta.env.PROD;
 const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? import.meta.env.UMAMI_WEBSITE_ID ?? 'fad6adfb-2b8b-4868-a0a9-59d4fd860488';
+// Analytics provider switch (src/utils/analytics-provider.ts): Umami stays available behind PUBLIC_ANALYTICS_PROVIDER.
+const analyticsProvider = parseAnalyticsProvider(import.meta.env.PUBLIC_ANALYTICS_PROVIDER);
+const showUmami = providerIncludesUmami(analyticsProvider);
+const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+const showCloudflare = providerIncludesCloudflare(analyticsProvider) && Boolean(cfBeaconToken);
 const SEO = {
 	sitename: 'bangsluke Portfolio',
 	url: siteUrl,
@@ -120,13 +132,23 @@ const SEO = {
 		<link rel="sitemap" href="/sitemap-index.xml" />
 
 		<!-- Umami Analytics (production only) -->
-		{isProd && umamiWebsiteId && (
+		{isProd && showUmami && umamiWebsiteId && (
 			<script
 				is:inline
 				async
 				src="https://cloud.umami.is/script.js"
 				data-website-id={umamiWebsiteId}
 				data-astro-rerun
+			/>
+		)}
+
+		<!-- Cloudflare Web Analytics (production only) -->
+		{isProd && showCloudflare && (
+			<script
+				is:inline
+				defer
+				src={CLOUDFLARE_BEACON_SRC}
+				data-cf-beacon={cloudflareBeaconConfig(String(cfBeaconToken))}
 			/>
 		)}
 	</head>
