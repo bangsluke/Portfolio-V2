@@ -5,9 +5,9 @@ import Footer from '../components/layout/Footer.astro';
 import ScrollToTop from '../components/ui/ScrollToTop.astro';
 import SkillTooltipScript from '../components/ui/SkillTooltipScript.astro';
 import {
-	CLOUDFLARE_BEACON_SRC,
-	cloudflareBeaconConfig,
+	cloudflareBeaconLoaderScript,
 	parseAnalyticsProvider,
+	parseProductionHosts,
 	providerIncludesCloudflare,
 	providerIncludesUmami,
 } from '../utils/analytics-provider';
@@ -142,13 +142,14 @@ const SEO = {
 			/>
 		)}
 
-		<!-- Cloudflare Web Analytics (production only) -->
+		<!-- Cloudflare Web Analytics (production builds only; the loader also skips deploy previews and automated browsers) -->
 		{isProd && showCloudflare && (
 			<script
 				is:inline
-				defer
-				src={CLOUDFLARE_BEACON_SRC}
-				data-cf-beacon={cloudflareBeaconConfig(String(cfBeaconToken))}
+				set:html={cloudflareBeaconLoaderScript(
+					String(cfBeaconToken),
+					parseProductionHosts(import.meta.env.PUBLIC_CF_PRODUCTION_HOST)
+				)}
 			/>
 		)}
 	</head>

@@ -799,7 +799,7 @@ The site uses [Umami](https://umami.is) for privacy-friendly analytics. Tracking
 
 - **Umami Cloud**: View events and breakdowns in [Umami Cloud](https://cloud.umami.is) (Events, Pages, Properties).
 - **Google Sheets**: Use the Umami API or the provided Google Apps Script (multi-project, 24h/7d/30d visits and trends) to pull metrics into a sheet. See the full guide for copy-paste script and formulas.
-- **Weekly email**: A Netlify Scheduled Function (`netlify/functions/umami-report.mjs`) runs weekly and emails an HTML summary via Gmail. Configure `UMAMI_WEBSITE_ID`, `UMAMI_API_KEY`, and Gmail env vars in the Netlify dashboard.
+- **Weekly email**: A Netlify Scheduled Function runs weekly and emails an HTML summary via Gmail. With Cloudflare (the default provider) it is `netlify/functions/cloudflare-report.mjs`: set `CF_ANALYTICS_TOKEN`, `CF_ACCOUNT_ID`, `CF_SITE_TAG` and the Gmail env vars in the Netlify dashboard. The Umami one (`netlify/functions/umami-report.mjs`, needing `UMAMI_WEBSITE_ID` and `UMAMI_API_KEY`) skips itself unless `PUBLIC_ANALYTICS_PROVIDER` is `umami` or `both`. Run `npm run test:functions` to test both.
 
 **Full guide**: [docs/UMAMI_TRACKING_REPORT.md](docs/UMAMI_TRACKING_REPORT.md) — event mapping, Umami UI steps, Google Sheets script and custom functions, and weekly report setup.
 

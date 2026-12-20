@@ -102,7 +102,8 @@ Dark/light mode uses CSS class toggling (`dark:` prefix) with localStorage persi
 
 - `astro.config.mjs` — Astro config; uses Prism (not Shiki) for syntax highlighting to avoid WASM issues
 - `eslint.config.cjs` — flat config ESLint; ignores `scripts/`, `dist/`, `.astro/`
-- `netlify/functions/umami-report.mjs` — scheduled weekly analytics email
+- `netlify/functions/cloudflare-report.mjs` — scheduled weekly Cloudflare analytics email (uses `netlify/functions/lib/cloudflareAnalytics.mjs`, the same file as in Dorkinians V3; tests: `npm run test:functions`)
+- `netlify/functions/umami-report.mjs` — the Umami weekly email, which skips itself unless `PUBLIC_ANALYTICS_PROVIDER` is `umami` or `both`
 
 ### Environment Variables
 
@@ -110,4 +111,5 @@ Required for sync/deploy features (see `.env.example`):
 - `OBSIDIAN_PATH` — local path to Obsidian vault
 - `NETLIFY_AUTH_TOKEN` / `NETLIFY_SITE_ID` — for deployment
 - `GMAIL_USER` / `GMAIL_APP_PASSWORD` — for sync email notifications
-- `UMAMI_WEBSITE_ID` / `UMAMI_API_KEY` — for analytics reports
+- `CF_ANALYTICS_TOKEN` / `CF_ACCOUNT_ID` / `CF_SITE_TAG` — for the Cloudflare analytics report
+- `UMAMI_WEBSITE_ID` / `UMAMI_API_KEY` — for the Umami report (only when Umami is the provider)
