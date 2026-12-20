@@ -10,6 +10,7 @@
 		"astro": "astro",
 		"test": "jest",
 		"test:watch": "jest --watch",
+		"test:functions": "node --test --experimental-test-module-mocks \"__tests__/functions/*.test.mjs\"",
 		"test:coverage": "jest --coverage",
 		"test:cucumber": "cross-env NODE_OPTIONS=\"--loader ts-node/esm\" cucumber-js",
 		"test:e2e": "astro build && playwright test",
