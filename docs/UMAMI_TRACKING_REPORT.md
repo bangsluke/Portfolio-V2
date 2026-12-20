@@ -349,6 +349,7 @@ You can receive a **weekly summary** of portfolio analytics by email, with no ex
 ### Architecture
 
 - **Trigger:** Netlify runs the function on a schedule (e.g. `@weekly` = Sundays 00:00 UTC).
+- **Switched off while Cloudflare is the provider (2026-12-20):** `umami-report` returns `{ skipped: true }` unless `PUBLIC_ANALYTICS_PROVIDER` is `umami` or `both`. The Cloudflare email is `netlify/functions/cloudflare-report.mjs`.
 - **Flow:** Netlify Scheduler → `umami-report` function → Umami API (stats + events) → HTML report → Gmail (nodemailer).
 - **Auth:** Scheduled functions are not invoked by URL; no secret token is required. Set env vars in the Netlify dashboard.
 
