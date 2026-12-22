@@ -156,7 +156,7 @@ function extractSectionsToFrontmatter(content) {
 			// Add extracted data as new frontmatter fields
 			Object.entries(extractedData).forEach(([property, value]) => {
 				// Escape any quotes in the value and wrap in quotes
-				const escapedValue = value.replace(/"/g, '\\"').replace(/\n/g, '\\n');
+				const escapedValue = value.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
 				newFrontmatterLines.push(`${property}: "${escapedValue}"`);
 			});
 
@@ -170,7 +170,7 @@ function extractSectionsToFrontmatter(content) {
 			// No existing frontmatter, create new one
 			const frontmatterLines = [];
 			Object.entries(extractedData).forEach(([property, value]) => {
-				const escapedValue = value.replace(/"/g, '\\"').replace(/\n/g, '\\n');
+				const escapedValue = value.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
 				frontmatterLines.push(`${property}: "${escapedValue}"`);
 			});
 

@@ -25,9 +25,19 @@ on:
       - 'src/content/obsidian/**'
       - 'scripts/**'
 
+
+permissions:
+  contents: read
+
 jobs:
   sync-and-deploy:
     runs-on: ubuntu-latest
+    # The Netlify deploy action uses the token for commit comments, deployments and PR comments.
+    permissions:
+      contents: write
+      deployments: write
+      pull-requests: write
+      statuses: write
 
     steps:
       - name: Checkout repository
